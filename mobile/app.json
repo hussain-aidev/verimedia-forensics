@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "VeriMedia Forensics",
+    "slug": "verimedia-forensics",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#070a12"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.verimedia.forensics"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#070a12"
+      },
+      "package": "com.verimedia.forensics",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "extra": {
+      "apiUrl": "http://10.0.2.2:8000"
+    }
+  }
+}
+

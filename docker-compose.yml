@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: verimedia_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - DATABASE_URL=postgresql://verimedia_admin:ForensicSecurePass2026@db:5432/verimedia_db
+      - SECRET_KEY=verimedia_production_jwt_secret_key_change_me_before_deploy
+      - BACKEND_PUBLIC_URL=https://api.yourdomain.com
+      - FRONTEND_PUBLIC_URL=https://yourdomain.com
+      - CORS_ALLOWED_ORIGINS=https://yourdomain.com,https://app.yourdomain.com
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_started
+    volumes:
+      - media_storage:/app/backend/uploads
+      - reports_storage:/app/backend/reports
+
+  db:
+    image: postgres:16-alpine
+    container_name: verimedia_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: verimedia_admin
+      POSTGRES_PASSWORD: ForensicSecurePass2026
+      POSTGRES_DB: verimedia_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U verimedia_admin -d verimedia_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  cache:
+    image: redis:7-alpine
+    container_name: verimedia_redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
+  media_storage:
+  reports_storage:
+
